@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodos de pago - BEST BODY</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0b0f1a;
+            --surface: #161616;
+            --card: #1c1c1e;
+            --border: #232323;
+            --red: #e01b2f;
+            --text: #ffffff;
+            --muted: #888888;
+            --dim: #555555;
+            --cyan: #00aaff;
+        }
+
+        html, body {
+            font-family: 'Nunito', 'Arial', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .main {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: var(--bg);
+            padding: 25px 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 4px;
+            color: var(--red);
+            margin-bottom: 35px;
+            display: block;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar li {
+            margin-bottom: 4px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #888;
+            padding: 13px 14px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(4px);
+        }
+
+        .sidebar li.active a {
+            color: #e01b2f;
+            background: rgba(224, 27, 47, 0.1);
+            border-left: 3px solid #e01b2f;
+        }
+
+        .icon {
+            font-size: 17px;
+            width: 22px;
+            text-align: center;
+        }
+
+        .content {
+            margin-left: 240px;
+            flex: 1;
+        }
+
+        .topbar {
+            padding: 22px 60px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #1a1a1a;
+            position: sticky;
+            top: 0;
+            background: rgba(11, 15, 26, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border);
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(224, 27, 47, 0.2);
+            border-color: #e01b2f;
+        }
+
+        .topbar-text h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+        }
+
+        .topbar-text p {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--red);
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: #161616;
+            border: 1px solid #232323;
+            border-radius: 12px;
+            padding: 10px 16px;
+            gap: 12px;
+            width: 280px;
+        }
+
+        .search-icon {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+        }
+
+        .search-input::placeholder {
+            color: #888;
+        }
+
+        .body {
+            padding: 40px 60px;
+        }
+
+        .total-box {
+            border: 2px solid rgba(224, 27, 47, 0.3);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .total-amount {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+        }
+
+        .methods {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .method-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .method-btn {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .method-card:nth-child(2) .method-btn {
+            background: var(--red);
+        }
+
+        .info-box {
+            background: rgba(21, 101, 192, 0.25);
+            border-left: 4px solid var(--cyan);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .content { margin-left: 0; }
+            .body { padding: 20px; }
+            .search-container { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="main">
+
+    <aside class="sidebar">
+        <span class="logo-text">BEST BODY</span>
+
+        <ul>
+            <li>
+                <a href="inicio.html"><span class="icon">🏠</span> Explorar</a>
+            </li>
+            <li>
+                <a href="horario.html"><span class="icon">📅</span> Horario</a>
+            </li>
+            <li>
+                <a href="favoritos.html"><span class="icon">❤️</span> Favoritos</a>
+            </li>
+            <li class="active">
+                <a href="perfil.html"><span class="icon">👤</span> Perfil</a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="content">
+
+        <div class="topbar">
+            <div class="topbar-left">
+                <a class="back-btn" href="perfil.html">←</a>
+                <div class="topbar-text">
+                    <h1>MEDIOS DE PAGO</h1>
+                    <p>Selecciona tu metodo</p>
+                </div>
+            </div>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Buscar metodos...">
+            </div>
+        </div>
+
+        <div class="body">
+
+            <div class="total-box">
+                <div>Total a pagar</div>
+                <div class="total-amount">$ 80.000 /mes</div>
+            </div>
+
+            <div class="methods">
+
+                <div class="method-card">
+                    <div>
+                        <h3>NEQUI</h3>
+                        <p>3228926277</p>
+                    </div>
+                    <button class="method-btn">OBTENER QR</button>
+                </div>
+
+                <div class="method-card">
+                    <div>
+                        <h3>DAVIPLATA</h3>
+                        <p>3228926277</p>
+                    </div>
+                    <button class="method-btn">OBTENER QR</button>
+                </div>
+
+            </div>
+
+            <div class="info-box">
+                <h4>Informacion Importante</h4>
+                <p>Envia el comprobante por WhatsApp para activar tu suscripcion.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Body Training - Tu Esfuerzo Al Limite</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles-bienvenido-reserva.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <a class="nav-brand" href="#">
+    <img src="logo.png" class="nav-logo" alt="Best Body"
+         onerror="this.style.display='none'">
+    <div class="nav-brand-text">
+      <span class="nav-brand-name">BEST BODY</span>
+      <span class="nav-brand-sub">Training</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#" class="active">Inicio</a></li>
+    <li><a href="inicio.html">Explorar</a></li>
+    <li><a href="horario.html">Horario</a></li>
+    <li><a href="favoritos.html">Favoritos</a></li>
+    <li><a href="perfil.html">Perfil</a></li>
+    <li><a href="#" class="nav-cta" onclick="openLogin(); return false;">Iniciar sesion</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+
+  <div class="hero-bg"></div>
+
+  <div class="hero-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span></span> Bienvenido a Best Body
+    </div>
+
+    <h1 class="hero-title">
+      TRANSFORMA
+      <span class="accent">TU CUERPO</span>
+    </h1>
+
+    <div class="hero-slogan">TU ESFUERZO AL LIMITE</div>
+
+    <p class="hero-desc">
+      El gimnasio que potencia tu rendimiento. Rutinas personalizadas,
+      seguimiento de progreso y comunidad que te impulsa a superar tus limites cada dia.
+    </p>
+
+    <div class="hero-actions">
+      <a href="registro.html" class="btn-primary">COMENZAR AHORA</a>
+      <a href="inicio.html"   class="btn-secondary">VER PROGRAMAS</a>
+    </div>
+  </div>
+
+  <!-- stats flotantes derecha -->
+  <div class="hero-stats">
+    <div class="stat-pill">
+      <div class="stat-pill-num red">500+</div>
+      <div class="stat-pill-label">Miembros activos</div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-num gold">850</div>
+      <div class="stat-pill-label">Puntos record</div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-num">12</div>
+      <div class="stat-pill-label">Rutinas semanales</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== WAVE ===== -->
+<div class="wave-wrap">
+  <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,90 L0,90 Z"
+          fill="#ffffff"/>
+  </svg>
+</div>
+
+<!-- ===== SECCION BLANCA ===== -->
+<section class="welcome-section">
+
+  <h2>EXPERIENCIAS <span>CONFORTABLES</span></h2>
+  <p>
+    En Best Body Training encontraras todo lo que necesitas para alcanzar tu mejor version.
+    Entrenamiento de calidad, horarios flexibles y seguimiento personalizado.
+  </p>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">💪</div>
+      <h3>RUTINAS</h3>
+      <p>Planes de entrenamiento diseñados para tu nivel y objetivos especificos.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <h3>HORARIOS</h3>
+      <p>Organiza tus sesiones semanales y nunca pierdas un entrenamiento.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⭐</div>
+      <h3>PROGRESO</h3>
+      <p>Acumula puntos, sube de nivel y celebra cada logro en tu camino fitness.</p>
+    </div>
+  </div>
+
+  <div class="social-row">
+    <a class="social-btn" href="#" title="Instagram">📸</a>
+    <a class="social-btn" href="#" title="Facebook">📘</a>
+    <a class="social-btn" href="#" title="WhatsApp">💬</a>
+  </div>
+
+</section>
+
+<!-- ===== PANEL DE LOGIN ===== -->
+<div class="login-overlay" onclick="closeAll()"></div>
+
+<div class="login-panel" id="loginPanel">
+  <button class="login-close" onclick="closeLogin()">X</button>
+  
+  <h2>Iniciar Sesion</h2>
+  
+  <form action="login" method="post">
+
+  <label>Nombre de usuario</label>
+  <input type="text" name="nombre_usuario" placeholder="tu nombre de usuario" required>
+
+  <label>Contrasena</label>
+  <input type="password" name="contrasena" placeholder="********" required>
+
+  <button type="submit" class="login-btn">
+      INICIAR SESION
+  </button>
+
+</form>
+  
+<p class="login-register">
+  No tienes una cuenta? 
+<a href="#" onclick="openRegister(); return false;">REGISTRATE</a>
+</p>
+</div>
+
+<!-- ===== REGISTRO ===== -->
+<div class="login-panel" id="registerPanel">
+
+  <div class="login-close" onclick="closeAll()">X</div>
+
+  <h2>Registrate</h2>
+
+  <label>Nombre completo</label>
+  <input type="text">
+
+  <label>Correo electronico</label>
+  <input type="email">
+
+  <label>Teléfono</label>
+  <input type="tel" placeholder="+57 300 000 0000">
+
+  <label>Usuario</label>
+  <input type="text">
+
+  <label>Contrasena</label>
+  <input type="password">
+
+  <label>Confirmar contrasena</label>
+  <input type="password">
+
+  <button class="login-btn">REGISTRARSE</button>
+
+</div>
+
+<script>
+function openLogin() {
+  document.querySelector('.login-overlay').classList.add('active');
+  document.getElementById('loginPanel').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLogin() {
+  document.querySelector('.login-overlay').classList.remove('active');
+  document.getElementById('loginPanel').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function openRegister() {
+  document.querySelector('.login-overlay').classList.add('active');
+  document.getElementById('registerPanel').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAll() {
+  document.querySelector('.login-overlay').classList.remove('active');
+  document.getElementById('loginPanel').classList.remove('active');
+  document.getElementById('registerPanel').classList.remove('active');
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>

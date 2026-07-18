@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Best Body - Horario</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+html, body { margin:0; padding:0; font-family: 'Nunito', Arial, sans-serif; background:#0b0f1a; }
+body { display:block; min-height:100vh; }
+.main { display:flex; width:100%; min-height:100vh; }
+
+.sidebar {
+  width:240px; background:#0b0f1a; padding:25px 20px;
+  border-right:1px solid rgba(255,255,255,0.08);
+  display:flex; flex-direction:column; position:fixed; top:0; left:0; height:100vh;
+}
+
+.logo-text { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:4px; color:#e01b2f; margin-bottom:35px; display:block; }
+
+.sidebar ul { list-style:none; padding:0; margin:0; }
+
+.sidebar li {
+  margin-bottom:4px;
+}
+
+.sidebar a {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#888;
+  padding:13px 14px;
+  cursor:pointer;
+  letter-spacing:1px;
+  font-size:13px;
+  font-weight:700;
+  text-transform:uppercase;
+  border-radius:10px;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.sidebar a:hover {
+  color:white;
+  background:rgba(255,255,255,0.05);
+  transform:translateX(4px);
+}
+
+.sidebar li.active a {
+  color:#e01b2f;
+  background:rgba(224,27,47,0.1);
+  border-left:3px solid #e01b2f;
+}
+
+.icon { font-size:17px; width:22px; text-align:center; }
+
+.content { margin-left:240px; flex:1; color:white; min-height:100vh; background:#0b0f1a; }
+
+/* TOP BAR */
+.topbar {
+  padding:20px 60px;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+  border-bottom:1px solid #1a1a1a;
+  position:sticky;
+  top:0;
+  background:rgba(11,15,26,0.95);
+  backdrop-filter:blur(8px);
+  z-index:10;
+}
+
+.page-title { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:2px; color:white; }
+
+.search-container {
+  display:flex;
+  align-items:center;
+  background:#161616;
+  border:1px solid #232323;
+  border-radius:12px;
+  padding:10px 16px;
+  gap:12px;
+  width:300px;
+}
+
+.search-icon {
+  color:#888;
+  font-size:14px;
+}
+
+.search-input {
+  flex:1;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:white;
+  font-family:'Nunito', sans-serif;
+  font-size:13px;
+}
+
+.search-input::placeholder {
+  color:#888;
+}
+
+/* LAYOUT */
+.horario-body { padding:40px 60px; display:grid; grid-template-columns:1fr 360px; gap:30px; align-items:start; }
+
+/* CALENDAR */
+.calendar-card {
+  background:#161616; border:1px solid #232323; border-radius:18px; padding:30px; overflow:hidden;
+}
+
+.cal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; }
+
+.cal-year { font-family:'Bebas Neue',sans-serif; font-size:32px; color:white; }
+
+.cal-month { font-family:'Bebas Neue',sans-serif; font-size:22px; color:#e01b2f; letter-spacing:2px; }
+
+.cal-nav { display:flex; gap:8px; }
+
+.cal-nav button {
+  background:rgba(255,255,255,0.06); border:1px solid #2a2a2a; color:white;
+  width:34px; height:34px; border-radius:8px; cursor:pointer; font-size:16px; transition:0.2s;
+}
+
+.cal-nav button:hover { background:rgba(224,27,47,0.2); border-color:#e01b2f; }
+
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+
+.cal-day-label {
+  text-align:center; font-size:11px; font-weight:800; letter-spacing:1px;
+  color:#555; text-transform:uppercase; padding:4px 0 12px;
+}
+
+.cal-day {
+  text-align:center; padding:9px 4px; border-radius:8px; font-size:14px;
+  font-weight:600; color:#666; cursor:pointer; transition:0.2s;
+}
+
+.cal-day:hover { background:rgba(255,255,255,0.06); color:white; }
+
+.cal-day.other-month { color:#333; }
+
+.cal-day.active {
+  background:#e01b2f; color:white; font-weight:800;
+  box-shadow:0 0 14px rgba(224,27,47,0.4);
+}
+
+.cal-day.in-range {
+  background:rgba(224,27,47,0.15); color:#e8a0a7; border-radius:0;
+}
+
+.cal-day.range-start { border-radius:8px 0 0 8px; }
+
+.cal-day.range-end { border-radius:0 8px 8px 0; }
+
+.cal-day.today { border:1px solid #e01b2f; color:white; }
+
+/* SESSIONS */
+.sessions-card {
+  background:#161616; border:1px solid #232323; border-radius:18px; padding:24px;
+}
+
+.sessions-label { font-size:11px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:#555; margin-bottom:18px; }
+
+.session-item {
+  border-radius:12px; padding:16px 18px; margin-bottom:12px; cursor:pointer; transition:0.2s; position:relative;
+}
+
+.session-item:hover { filter:brightness(1.1); }
+
+.session-pecho { background:#1c2240; border-left:4px solid #e01b2f; }
+
+.session-pierna { background:#1c1c1c; border-left:4px solid #555; }
+
+.session-name { font-weight:800; font-size:15px; color:white; margin-bottom:4px; }
+
+.session-time { font-size:12px; color:#888; }
+
+.session-tag {
+  position:absolute; top:14px; right:14px;
+  font-size:10px; font-weight:800; letter-spacing:1px;
+  background:rgba(224,27,47,0.15); color:#e01b2f; border-radius:6px; padding:3px 8px;
+}
+
+/* MINI WEEK ROW */
+.week-row { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
+
+.week-chip {
+  background:#1c1c1e; border:1px solid #2a2a2a; color:#888;
+  border-radius:8px; padding:6px 14px; font-size:12px; font-weight:700;
+  cursor:pointer; transition:0.2s;
+}
+
+.week-chip.active { background:#e01b2f; color:white; border-color:#e01b2f; }
+
+.week-chip:hover { border-color:#e01b2f; color:white; }
+</style>
+</head>
+
+<body>
+<div class="main">
+
+  <aside class="sidebar">
+    <span class="logo-text">BEST BODY</span>
+    <ul>
+      <li>
+        <a href="inicio.html"><span class="icon">🏠</span> Explorar</a>
+      </li>
+      <li class="active">
+        <a href="horario.html"><span class="icon">📅</span> Horario</a>
+      </li>
+      <li>
+        <a href="favoritos.html"><span class="icon">❤️</span> Favoritos</a>
+      </li>
+      <li>
+        <a href="perfil.html"><span class="icon">👤</span> Perfil</a>
+      </li>
+    </ul>
+  </aside>
+
+  <div class="content">
+    <div class="topbar">
+      <span class="page-title">Calendario de Entrenamiento</span>
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="Buscar entrenamientos...">
+      </div>
+    </div>
+
+    <div class="horario-body">
+
+      <!-- CALENDAR -->
+      <div class="calendar-card">
+        <div class="cal-header">
+          <div>
+            <div class="cal-year">2022</div>
+          </div>
+          <div class="cal-month">JUNIO</div>
+          <div class="cal-nav">
+            <button>‹</button>
+            <button>›</button>
+          </div>
+        </div>
+
+        <div class="cal-grid">
+          <div class="cal-day-label">DOM</div>
+          <div class="cal-day-label">LUN</div>
+          <div class="cal-day-label">MAR</div>
+          <div class="cal-day-label">MIE</div>
+          <div class="cal-day-label">JUE</div>
+          <div class="cal-day-label">VIE</div>
+          <div class="cal-day-label">SAB</div>
+
+          <div class="cal-day other-month">30</div>
+          <div class="cal-day other-month">31</div>
+          <div class="cal-day">1</div>
+          <div class="cal-day">2</div>
+          <div class="cal-day">3</div>
+          <div class="cal-day">4</div>
+          <div class="cal-day">5</div>
+
+          <div class="cal-day">6</div>
+          <div class="cal-day">7</div>
+          <div class="cal-day">8</div>
+          <div class="cal-day">9</div>
+          <div class="cal-day">10</div>
+          <div class="cal-day">11</div>
+          <div class="cal-day">12</div>
+
+          <div class="cal-day">13</div>
+          <div class="cal-day">14</div>
+          <div class="cal-day">15</div>
+          <div class="cal-day">16</div>
+          <div class="cal-day">17</div>
+          <div class="cal-day">18</div>
+          <div class="cal-day">19</div>
+
+          <div class="cal-day">20</div>
+          <div class="cal-day active range-start">21</div>
+          <div class="cal-day in-range">22</div>
+          <div class="cal-day in-range">23</div>
+          <div class="cal-day in-range">24</div>
+          <div class="cal-day in-range">25</div>
+          <div class="cal-day active range-end">26</div>
+
+          <div class="cal-day">27</div>
+          <div class="cal-day">28</div>
+          <div class="cal-day">29</div>
+          <div class="cal-day">30</div>
+          <div class="cal-day other-month">1</div>
+          <div class="cal-day other-month">2</div>
+          <div class="cal-day other-month">3</div>
+        </div>
+      </div>
+
+      <!-- SESSIONS -->
+      <div>
+        <div class="sessions-card">
+          <div class="sessions-label">Sesiones del dia - 21 Jun</div>
+
+          <div class="week-row">
+            <div class="week-chip active">Lun 21</div>
+            <div class="week-chip">Mar 22</div>
+            <div class="week-chip">Mie 23</div>
+            <div class="week-chip">Jue 24</div>
+            <div class="week-chip">Vie 25</div>
+            <div class="week-chip">Sab 26</div>
+          </div>
+
+          <div class="session-item session-pecho">
+            <div class="session-tag">CONFIRMADO</div>
+            <div class="session-name">Entrenamiento de Pecho</div>
+            <div class="session-time">10:00 AM - 11:30 AM</div>
+          </div>
+
+          <div class="session-item session-pierna">
+            <div class="session-name">Entrenamiento de Pierna</div>
+            <div class="session-time">04:00 PM - 05:30 PM</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

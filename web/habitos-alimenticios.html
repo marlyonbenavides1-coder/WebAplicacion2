@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como cambiar de malos habitos alimenticios? - BEST BODY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0b0f1a;
+            --surface: #161616;
+            --border: #232323;
+            --red: #e01b2f;
+            --text: #ffffff;
+            --muted: #888888;
+            --cyan: #00aaff;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', 'Arial', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .main {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: var(--bg);
+            padding: 25px 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 4px;
+            color: var(--red);
+            margin-bottom: 35px;
+            display: block;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar li {
+            margin-bottom: 4px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #888;
+            padding: 13px 14px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(4px);
+        }
+
+        .sidebar li.active a {
+            color: #e01b2f;
+            background: rgba(224, 27, 47, 0.1);
+            border-left: 3px solid #e01b2f;
+        }
+
+        .icon {
+            font-size: 17px;
+            width: 22px;
+            text-align: center;
+        }
+
+        .content {
+            margin-left: 240px;
+            flex: 1;
+            background: var(--bg);
+        }
+
+        .topbar {
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #1a1a1a;
+            position: sticky;
+            top: 0;
+            background: rgba(11, 15, 26, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: background 0.2s;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(224, 27, 47, 0.2);
+        }
+
+        .topbar-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+            color: white;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: #161616;
+            border: 1px solid #232323;
+            border-radius: 12px;
+            padding: 10px 16px;
+            gap: 12px;
+            width: 280px;
+        }
+
+        .search-icon {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+        }
+
+        .search-input::placeholder {
+            color: #888;
+        }
+
+        .body {
+            padding: 24px;
+            max-width: 600px;
+        }
+
+        .article-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 1px;
+            color: var(--cyan);
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 256px;
+            background: linear-gradient(135deg, #0d4d2e, #0a3d1e);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .article-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .article-paragraph {
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .article-paragraph strong {
+            color: white;
+            font-weight: 700;
+        }
+
+        .bookmark-section {
+            display: flex;
+            justify-content: center;
+        }
+
+        .bookmark-btn {
+            background: rgba(42, 124, 111, 0.25);
+            border: 1px solid rgba(42, 124, 111, 0.5);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .bookmark-btn:hover {
+            background: rgba(42, 124, 111, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .content { margin-left: 0; }
+            .body { padding: 16px; max-width: 100%; }
+            .article-title { font-size: 24px; }
+            .search-container { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <aside class="sidebar">
+            <span class="logo-text">BEST BODY</span>
+            <ul>
+                <li class="active">
+                    <a href="inicio.html"><span class="icon">🏠</span> Explorar</a>
+                </li>
+                <li>
+                    <a href="horario.html"><span class="icon">📅</span> Horario</a>
+                </li>
+                <li>
+                    <a href="favoritos.html"><span class="icon">❤️</span> Favoritos</a>
+                </li>
+                <li>
+                    <a href="perfil.html"><span class="icon">👤</span> Perfil</a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <a class="back-btn" href="inicio.html">←</a>
+                    <h1 class="topbar-title">Como cambiar de malos habitos alimenticios?</h1>
+                </div>
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" placeholder="Buscar articulos...">
+                </div>
+            </div>
+
+            <div class="body">
+                <h2 class="article-title">
+                    Como cambiar de malos<br>
+                    habitos alimenticios?
+                </h2>
+
+                <div class="article-image">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800" alt="Comida saludable">
+                </div>
+
+                <div class="article-content">
+                    <p class="article-paragraph">
+                        <strong>Paso 1:</strong> no te dejes llevar por la culpa de los excesos de estos dias. Lo pasado, pasado esta. Lo importante es lo que construyas cada dia a partir de hoy. Nada de miradas hacia atras, siempre hacia adelante.
+                    </p>
+
+                    <p class="article-paragraph">
+                        <strong>Paso 2:</strong> marcate pequeños objetivos. No sirve de nada intentar ser la persona mas perfeccionista del mundo: hacer una dieta perfecta, un plan de ejercicio perfecto, una mirada introspectiva perfecta... Tienes que adaptar los cambios a ti, si te durara tu plan 2 dias.
+                    </p>
+
+                    <p class="article-paragraph">
+                        <strong>Paso 3:</strong> busca ayuda. Puede ser un nutricionista, un entrenador personal, un psicologo o simplemente gente que te entienda y apoye en tu camino hacia habitos mas saludables.
+                    </p>
+
+                    <p class="article-paragraph">
+                        Recuerda que el cambio no sucede de la noche a la manana. Se paciente contigo mismo y celebra cada pequeño progreso. Los habitos saludables se construyen con consistencia y amor propio.
+                    </p>
+                </div>
+
+                <div class="bookmark-section">
+                    <button class="bookmark-btn">
+                        🔖 Como cambiar de malos habitos alimenticios?
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
